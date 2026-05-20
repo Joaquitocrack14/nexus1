@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS STORE — Premium E-Commerce</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c10;
+  --bg2: #0d1117;
+  --bg3: #111820;
+  --surface: #141c26;
+  --surface2: #1a2433;
+  --border: #1e2d3d;
+  --border2: #243447;
+  --accent: #00d4ff;
+  --accent2: #0099cc;
+  --accent3: #00ff9d;
+  --gold: #f5c842;
+  --red: #ff4757;
+  --text: #e8f0fe;
+  --text2: #8ba3c7;
+  --text3: #4a6080;
+  --radius: 12px;
+  --radius2: 8px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --glow: 0 0 20px rgba(0,212,255,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes slideRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.1)}50%{box-shadow:0 0 40px rgba(0,212,255,0.3)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.animate-fade{animation:fadeIn 0.4s ease forwards}
+.animate-scale{animation:scaleIn 0.3s ease forwards}
+.animate-float{animation:float 3s ease-in-out infinite}
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+
+/* LAYOUT */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,12,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s}
+.nav-inner{display:flex;align-items:center;gap:32px;height:64px;padding:0 24px;max-width:1400px;margin:0 auto}
+.nav-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.5px;cursor:pointer;flex-shrink:0}
+.nav-logo span{color:var(--accent)}
+.nav-search{flex:1;max-width:480px;position:relative}
+.nav-search input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);padding:10px 16px 10px 42px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;transition:all 0.2s;outline:none}
+.nav-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,0.08)}
+.nav-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav-btn{background:none;border:none;color:var(--text2);cursor:pointer;padding:10px;border-radius:var(--radius2);display:flex;align-items:center;gap:6px;font-size:13px;font-family:'DM Sans',sans-serif;transition:all 0.2s;position:relative}
+.nav-btn:hover{color:var(--text);background:var(--surface)}
+.nav-badge{position:absolute;top:6px;right:6px;background:var(--accent);color:var(--bg);width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.nav-user{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);cursor:pointer;transition:all 0.2s}
+.nav-user:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bg)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,255,0.06) 0%,transparent 70%);padding-top:64px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='1' cy='1' r='1' fill='%23ffffff' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:80px 0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--accent);margin-bottom:24px;letter-spacing:0.5px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+.hero-title{font-size:clamp(36px,5vw,72px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.hero-title span{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--text2);line-height:1.65;max-width:480px;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);border:none;padding:14px 28px;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.25s;letter-spacing:0.3px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,0.35)}
+.btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border2);padding:14px 28px;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.25s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.04)}
+.hero-stats{display:flex;gap:32px;margin-top:44px;padding-top:36px;border-top:1px solid var(--border)}
+.hero-stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text)}
+.hero-stat-lbl{font-size:12px;color:var(--text3);margin-top:2px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:420px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.hero-card-img{width:100%;height:260px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,var(--surface2),var(--border));display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:20px}
+.hero-card-tag{display:inline-block;background:rgba(0,255,157,0.1);color:var(--accent3);border:1px solid rgba(0,255,157,0.2);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:600;margin-bottom:12px}
+.hero-card-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.hero-card-price{font-size:22px;font-weight:700;color:var(--accent)}
+.hero-card-old{font-size:14px;color:var(--text3);text-decoration:line-through;margin-left:8px}
+.hero-float-1,.hero-float-2{position:absolute;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);padding:12px 16px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.hero-float-1{top:-20px;right:-20px;animation:float 3.5s ease-in-out infinite 0.5s}
+.hero-float-2{bottom:-10px;left:-30px;animation:float 4s ease-in-out infinite 1s}
+
+/* CATEGORIES */
+.section{padding:64px 0}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.section-title{font-size:28px;font-weight:800;letter-spacing:-0.5px}
+.section-sub{font-size:14px;color:var(--text3);margin-top:4px}
+.section-link{font-size:13px;color:var(--accent);cursor:pointer;font-weight:600;display:flex;align-items:center;gap:4px;transition:gap 0.2s}
+.section-link:hover{gap:8px}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;cursor:pointer;transition:all 0.25s;text-align:center}
+.cat-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--glow)}
+.cat-card.active{border-color:var(--accent);background:rgba(0,212,255,0.06)}
+.cat-icon{font-size:32px;margin-bottom:10px}
+.cat-name{font-size:13px;font-weight:600;color:var(--text2)}
+.cat-count{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* PRODUCTS */
+.products-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.filter-select{background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:var(--radius2);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;outline:none;transition:border-color 0.2s}
+.filter-select:focus{border-color:var(--accent)}
+.view-toggle{display:flex;gap:4px;margin-left:auto}
+.view-btn{background:var(--surface);border:1px solid var(--border);color:var(--text3);padding:8px 12px;border-radius:var(--radius2);cursor:pointer;font-size:14px;transition:all 0.2s}
+.view-btn.active{border-color:var(--accent);color:var(--accent)}
+.products-count{font-size:13px;color:var(--text3);margin-left:4px}
+
+.products-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.products-grid.list{grid-template-columns:1fr}
+
+/* PRODUCT CARD */
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative;animation:fadeIn 0.4s ease}
+.product-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.product-img{width:100%;height:220px;object-fit:cover;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden}
+.product-img-overlay{position:absolute;inset:0;background:rgba(8,12,16,0.7);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.product-card:hover .product-img-overlay{opacity:1}
+.product-overlay-btn{background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:10px 20px;border-radius:var(--radius2);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.product-overlay-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.product-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:4px}
+.badge{padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:0.5px}
+.badge-sale{background:var(--red);color:#fff}
+.badge-new{background:var(--accent3);color:var(--bg)}
+.badge-hot{background:var(--gold);color:var(--bg)}
+.product-fav{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(8,12,16,0.7);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all 0.2s}
+.product-fav:hover,.product-fav.active{background:rgba(255,71,87,0.15);border-color:var(--red);color:var(--red)}
+.product-body{padding:16px}
+.product-cat{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;font-weight:500}
+.product-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.product-rating{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+.rating-count{font-size:12px;color:var(--text3)}
+.product-price-row{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent)}
+.product-old-price{font-size:13px;color:var(--text3);text-decoration:line-through}
+.product-add-btn{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);color:var(--accent);width:36px;height:36px;border-radius:var(--radius2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all 0.2s;font-weight:700}
+.product-add-btn:hover{background:var(--accent);color:var(--bg)}
+.product-stock{font-size:11px;margin-top:8px}
+.stock-low{color:var(--gold)}
+.stock-ok{color:var(--accent3)}
+.stock-out{color:var(--red)}
+
+/* LIST VIEW */
+.products-grid.list .product-card{display:flex;flex-direction:row}
+.products-grid.list .product-img{width:200px;height:160px;flex-shrink:0}
+.products-grid.list .product-body{display:flex;align-items:center;gap:24px;flex:1;padding:20px 24px}
+.products-grid.list .product-name{flex:1}
+
+/* CART SIDEBAR */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;backdrop-filter:blur(4px);animation:fadeIn 0.2s ease}
+.cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:420px;background:var(--bg2);border-left:1px solid var(--border);z-index:201;display:flex;flex-direction:column;animation:slideRight 0.3s ease}
+.cart-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700}
+.cart-close{background:var(--surface);border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:var(--radius2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.cart-close:hover{border-color:var(--red);color:var(--red)}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;gap:14px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);animation:fadeIn 0.3s ease}
+.cart-item-img{width:60px;height:60px;border-radius:var(--radius2);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.3}
+.cart-item-price{font-size:14px;font-weight:700;color:var(--accent)}
+.cart-item-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--text2);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.qty-btn:hover{border-color:var(--accent);color:var(--accent)}
+.qty-num{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+.cart-item-remove{margin-left:auto;background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;transition:color 0.2s}
+.cart-item-remove:hover{color:var(--red)}
+.cart-footer{padding:20px 24px;border-top:1px solid var(--border)}
+.coupon-row{display:flex;gap:8px;margin-bottom:16px}
+.coupon-input{flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:var(--radius2);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s}
+.coupon-input:focus{border-color:var(--accent)}
+.coupon-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--accent);padding:10px 16px;border-radius:var(--radius2);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.coupon-btn:hover{background:rgba(0,212,255,0.08)}
+.cart-summary{margin-bottom:16px}
+.cart-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:var(--text2)}
+.cart-row.total{font-size:17px;font-weight:700;color:var(--text);border-top:1px solid var(--border);padding-top:12px;margin-top:4px}
+.cart-row.discount{color:var(--accent3)}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);border:none;padding:15px;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.25s;letter-spacing:0.3px}
+.checkout-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,255,0.3)}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--text3)}
+.cart-empty-icon{font-size:56px;margin-bottom:16px;opacity:0.4}
+.cart-empty h3{font-size:16px;margin-bottom:6px;color:var(--text2)}
+
+/* PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:300;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s ease}
+.product-modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:880px;max-height:90vh;overflow-y:auto;animation:scaleIn 0.3s ease}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.modal-img-section{background:var(--surface);border-radius:20px 0 0 20px;display:flex;align-items:center;justify-content:center;font-size:120px;min-height:440px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--bg2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-info{padding:36px}
+.modal-cat{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;font-weight:500;margin-bottom:8px}
+.modal-name{font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;line-height:1.2}
+.modal-rating{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.modal-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.modal-price-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.modal-price{font-size:32px;font-weight:800;color:var(--accent)}
+.modal-old{font-size:18px;color:var(--text3);text-decoration:line-through}
+.modal-discount-badge{background:rgba(255,71,87,0.12);color:var(--red);border:1px solid rgba(255,71,87,0.2);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:700}
+.modal-qty-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.modal-qty-label{font-size:13px;font-weight:600;color:var(--text2)}
+.modal-qty-ctrl{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius2);padding:6px 12px}
+.qty-ctrl-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:18px;line-height:1;width:24px;text-align:center;transition:color 0.2s}
+.qty-ctrl-btn:hover{color:var(--accent)}
+.modal-add-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);border:none;padding:14px;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.25s;margin-bottom:10px}
+.modal-add-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,255,0.3)}
+.modal-fav-btn{width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text2);padding:12px;border-radius:var(--radius2);font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.modal-fav-btn:hover{border-color:var(--red);color:var(--red)}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.modal-tag{background:var(--surface2);border:1px solid var(--border2);border-radius:100px;padding:4px 12px;font-size:11px;color:var(--text3)}
+.modal-reviews{padding:24px 36px;border-top:1px solid var(--border);grid-column:1/-1}
+.modal-reviews h4{font-size:16px;font-weight:700;margin-bottom:16px}
+.review-item{padding:14px;background:var(--surface);border-radius:var(--radius2);margin-bottom:8px}
+.review-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.reviewer{font-size:13px;font-weight:600}
+.review-date{font-size:11px;color:var(--text3)}
+.review-text{font-size:13px;color:var(--text2);line-height:1.5}
+
+/* CHECKOUT */
+.checkout-page{padding:80px 0;animation:fadeIn 0.4s ease}
+.checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
+.checkout-form-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.checkout-section-title{font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.checkout-section-num{width:24px;height:24px;background:var(--accent);color:var(--bg);border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.form-input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:all 0.2s}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,0.06)}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.pay-method{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:14px;cursor:pointer;text-align:center;transition:all 0.2s}
+.pay-method:hover,.pay-method.active{border-color:var(--accent);background:rgba(0,212,255,0.04)}
+.pay-method-icon{font-size:24px;margin-bottom:4px}
+.pay-method-name{font-size:11px;font-weight:600;color:var(--text2)}
+.checkout-summary{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:sticky;top:80px}
+.checkout-item{display:flex;gap:12px;margin-bottom:16px;align-items:center}
+.checkout-item-img{width:48px;height:48px;border-radius:var(--radius2);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.checkout-item-name{font-size:13px;font-weight:600;flex:1}
+.checkout-item-price{font-size:14px;font-weight:700;color:var(--accent)}
+
+/* ADMIN */
+.admin-layout{display:flex;min-height:100vh;padding-top:0}
+.admin-sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:50}
+.admin-logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.admin-logo-text{font-family:'Syne',sans-serif;font-size:16px;font-weight:800}
+.admin-logo-badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:9px;font-weight:700;padding:2px 7px;border-radius:100px;margin-left:6px;letter-spacing:0.5px}
+.admin-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.admin-nav-section{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:14px 10px 6px}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius2);cursor:pointer;transition:all 0.2s;font-size:13px;font-weight:500;color:var(--text3);margin-bottom:2px}
+.admin-nav-item:hover{background:var(--surface);color:var(--text2)}
+.admin-nav-item.active{background:rgba(0,212,255,0.08);color:var(--accent);border-left:3px solid var(--accent);padding-left:9px}
+.admin-nav-item .nav-icon{font-size:16px;width:20px;text-align:center}
+.admin-user-info{padding:14px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.admin-content{margin-left:240px;flex:1;padding:28px;min-height:100vh;background:var(--bg)}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.admin-page-title{font-size:24px;font-weight:800;letter-spacing:-0.5px}
+.admin-page-sub{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* STATS CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:all 0.3s}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.stat-label{font-size:12px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.stat-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;animation:countUp 0.5s ease}
+.stat-change{font-size:12px;display:flex;align-items:center;gap:4px}
+.stat-up{color:var(--accent3)}
+.stat-down{color:var(--red)}
+.stat-icon{position:absolute;top:16px;right:16px;font-size:28px;opacity:0.15}
+
+/* CHARTS */
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:28px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.chart-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.mini-chart{height:80px;display:flex;align-items:flex-end;gap:4px}
+.mini-bar{flex:1;border-radius:4px 4px 0 0;background:rgba(0,212,255,0.3);transition:all 0.3s;cursor:pointer;min-height:4px}
+.mini-bar:hover{background:var(--accent)}
+.sales-chart{height:160px;display:flex;align-items:flex-end;gap:6px}
+.sales-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sales-bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2));min-height:4px;transition:height 0.5s ease}
+.sales-label{font-size:10px;color:var(--text3)}
+.donut-chart{width:120px;height:120px;margin:0 auto;position:relative}
+.donut-svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+.donut-lbl{font-size:11px;color:var(--text3)}
+.chart-legend{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* ADMIN TABLE */
+.admin-table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-toolbar{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.table-search{flex:1;max-width:280px;position:relative}
+.table-search input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 12px 8px 34px;border-radius:var(--radius2);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s}
+.table-search input:focus{border-color:var(--accent)}
+.table-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.admin-table td{padding:14px 16px;font-size:13px;border-bottom:1px solid rgba(30,45,61,0.5);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(255,255,255,0.01)}
+.admin-table tr:last-child td{border-bottom:none}
+.table-product-img{width:40px;height:40px;border-radius:var(--radius2);background:var(--bg3);display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-right:10px}
+.table-product-name{font-weight:600}
+.table-product-sku{font-size:11px;color:var(--text3)}
+.status-badge{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:600}
+.status-active{background:rgba(0,255,157,0.1);color:var(--accent3);border:1px solid rgba(0,255,157,0.2)}
+.status-inactive{background:rgba(255,71,87,0.1);color:var(--red);border:1px solid rgba(255,71,87,0.2)}
+.status-pending{background:rgba(245,200,66,0.1);color:var(--gold);border:1px solid rgba(245,200,66,0.2)}
+.table-action-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;transition:all 0.2s;margin-right:4px}
+.table-action-btn:hover{border-color:var(--accent);color:var(--accent)}
+.table-action-btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+/* ADMIN FORM MODAL */
+.admin-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:400;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s ease}
+.admin-modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;animation:scaleIn 0.3s ease}
+.admin-modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:1}
+.admin-modal-title{font-size:17px;font-weight:700}
+.admin-modal-body{padding:24px}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admin-form-group{display:flex;flex-direction:column;gap:6px}
+.admin-form-group.full{grid-column:1/-1}
+.admin-form-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+.admin-form-input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:var(--radius2);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s;width:100%}
+.admin-form-input:focus{border-color:var(--accent)}
+.admin-form-textarea{height:100px;resize:vertical}
+.admin-form-select{cursor:pointer}
+.emoji-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.emoji-option{font-size:24px;padding:8px;border-radius:var(--radius2);cursor:pointer;text-align:center;background:var(--bg3);border:2px solid transparent;transition:all 0.15s}
+.emoji-option:hover,.emoji-option.selected{border-color:var(--accent);background:rgba(0,212,255,0.06)}
+.admin-modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+.btn-cancel{background:var(--surface);border:1px solid var(--border2);color:var(--text2);padding:10px 20px;border-radius:var(--radius2);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-cancel:hover{border-color:var(--red);color:var(--red)}
+.btn-save{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);border:none;padding:10px 24px;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-save:hover{box-shadow:0 4px 16px rgba(0,212,255,0.3)}
+
+/* NOTIFICATIONS */
+.notification{position:fixed;top:80px;right:24px;z-index:500;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);animation:slideRight 0.3s ease;max-width:320px}
+.notification.success{border-color:rgba(0,255,157,0.3)}
+.notification.error{border-color:rgba(255,71,87,0.3)}
+.notification-icon{font-size:18px}
+.notification-text{font-size:13px;font-weight:500}
+
+/* FAVORITES PAGE */
+.page-content{padding:80px 0 48px;animation:fadeIn 0.4s ease}
+.page-hero{text-align:center;margin-bottom:48px}
+.page-hero-title{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.page-hero-sub{font-size:15px;color:var(--text3)}
+.empty-state{text-align:center;padding:80px 20px;color:var(--text3)}
+.empty-icon{font-size:64px;margin-bottom:16px;opacity:0.3}
+.empty-title{font-size:18px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.empty-sub{font-size:14px;margin-bottom:24px}
+
+/* ORDERS PAGE */
+.orders-list{display:flex;flex-direction:column;gap:14px}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.2s}
+.order-card:hover{border-color:var(--border2)}
+.order-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.order-id{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.order-date{font-size:12px;color:var(--text3)}
+.order-items{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.order-item-thumb{width:42px;height:42px;border-radius:var(--radius2);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:20px}
+.order-footer{display:flex;align-items:center;justify-content:space-between}
+.order-total{font-size:15px;font-weight:700;color:var(--accent)}
+
+/* PROMO BANNER */
+.promo-banner{background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(0,255,157,0.05));border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius);padding:28px 36px;margin-bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;position:relative}
+.promo-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.08),transparent 70%)}
+.promo-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.promo-sub{font-size:14px;color:var(--text2)}
+.promo-countdown{display:flex;gap:12px}
+.countdown-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:10px 14px;text-align:center;min-width:56px}
+.countdown-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent)}
+.countdown-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 0 24px;margin-top:auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-size:20px;font-weight:800;margin-bottom:12px}
+.footer-desc{font-size:13px;color:var(--text3);line-height:1.7}
+.footer-col-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:14px}
+.footer-link{display:block;font-size:13px;color:var(--text3);margin-bottom:8px;cursor:pointer;transition:color 0.2s}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text3)}
+.footer-badges{display:flex;gap:8px}
+.footer-badge{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .chart-grid{grid-template-columns:1fr}
+  .checkout-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .admin-sidebar{transform:translateX(-100%)}
+  .admin-content{margin-left:0}
+  .nav-search{display:none}
+  .modal-inner{grid-template-columns:1fr}
+  .modal-img-section{border-radius:20px 20px 0 0;min-height:200px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .promo-banner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .container{padding:0 16px}
+  .products-grid{grid-template-columns:1fr 1fr}
+  .admin-form-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .payment-methods{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .cart-sidebar{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useCallback,useRef,createContext,useContext}=React;
+
+// ==================== DATA ====================
+const INITIAL_PRODUCTS=[
+  {id:1,name:"MacBook Pro M3",category:"Tecnología",price:2499,oldPrice:2799,stock:15,rating:4.9,reviews:128,emoji:"💻",badge:"hot",featured:true,tags:["laptop","apple","profesional"],description:"El MacBook Pro con chip M3 ofrece rendimiento extraordinario para profesionales creativos. Con pantalla Liquid Retina XDR, hasta 22 horas de batería y construcción en aluminio de grado aeroespacial.",discount:11},
+  {id:2,name:"iPhone 15 Pro Max",category:"Tecnología",price:1299,oldPrice:1399,stock:8,rating:4.8,reviews:256,emoji:"📱",badge:"sale",featured:true,tags:["smartphone","apple","cámara"],description:"El iPhone 15 Pro Max redefine la fotografía móvil con su sistema de cámara Pro de 48 MP, chip A17 Pro y estructura de titanio de grado 5.",discount:7},
+  {id:3,name:"Sony WH-1000XM5",category:"Audio",price:349,oldPrice:399,stock:22,rating:4.7,reviews:89,emoji:"🎧",badge:"sale",featured:false,tags:["auriculares","sony","anc"],description:"Los mejores auriculares con cancelación de ruido del mercado. 30 horas de batería, audio Hi-Res y plegables para viajes.",discount:13},
+  {id:4,name:"iPad Pro 12.9\"",category:"Tecnología",price:1099,stock:11,rating:4.8,reviews:74,emoji:"📟",badge:"new",featured:true,tags:["tablet","apple","diseño"],description:"El iPad Pro con chip M2 y pantalla Liquid Retina XDR es la herramienta definitiva para creativos. Compatible con Apple Pencil y Magic Keyboard.",discount:0},
+  {id:5,name:"Nike Air Jordan 1",category:"Moda",price:189,oldPrice:210,stock:3,rating:4.6,reviews:312,emoji:"👟",badge:"hot",featured:false,tags:["zapatillas","nike","lifestyle"],description:"El icónico Air Jordan 1 Retro High OG en colorway exclusivo. Cuero premium, amortiguación Air y diseño atemporal que nunca pasa de moda.",discount:10},
+  {id:6,name:"Canon EOS R6 Mark II",category:"Fotografía",price:2799,stock:5,rating:4.9,reviews:43,emoji:"📷",badge:"new",featured:true,tags:["cámara","canon","fullframe"],description:"40 MP Full-Frame CMOS con AF dual pixel, estabilización de 8 stops y video 6K RAW. La cámara mirrorless más avanzada para fotógrafos exigentes.",discount:0},
+  {id:7,name:"Samsung OLED 65\"",category:"Televisión",price:1899,oldPrice:2299,stock:6,rating:4.7,reviews:67,emoji:"📺",badge:"sale",featured:false,tags:["tv","samsung","oled","4k"],description:"Panel OLED con procesador Neural Quantum, Dolby Atmos, 144Hz y conectividad WiFi 6. Gaming Mode con latencia < 1ms.",discount:17},
+  {id:8,name:"DJI Mavic 3 Pro",category:"Fotografía",price:2199,stock:9,rating:4.8,reviews:35,emoji:"🚁",badge:"new",featured:true,tags:["drone","dji","fotografía"],description:"Tres cámaras Hasselblad, sensores de 4/3 CMOS, 43 min de vuelo, transmisión 15km y evitación de obstáculos omnidireccional.",discount:0},
+  {id:9,name:"Adidas Ultraboost 23",category:"Moda",price:179,oldPrice:199,stock:18,rating:4.5,reviews:198,emoji:"👠",badge:"sale",featured:false,tags:["zapatillas","adidas","running"],description:"La zapatilla de running más cómoda con tecnología BOOST de próxima generación, soporte Torsion y upper tejido Primeknit+.",discount:10},
+  {id:10,name:"Apple Watch Ultra 2",category:"Tecnología",price:849,stock:14,rating:4.9,reviews:95,emoji:"⌚",badge:"new",featured:true,tags:["smartwatch","apple","deportes"],description:"El reloj más robusto de Apple con caja de titanio, GPS dual banda L1/L5, 60 horas de batería y resistencia a 100m de profundidad.",discount:0},
+  {id:11,name:"PS5 PlayStation 5",category:"Gaming",price:499,oldPrice:549,stock:4,rating:4.9,reviews:445,emoji:"🎮",badge:"hot",featured:true,tags:["consola","sony","gaming"],description:"SSD de alta velocidad, audio 3D Tempest, DualSense con hápticos avanzados y gráficos 8K. La experiencia gaming definitiva.",discount:9},
+  {id:12,name:"Bose SoundLink Max",category:"Audio",price:399,stock:20,rating:4.6,reviews:58,emoji:"🔊",badge:"new",featured:false,tags:["altavoz","bose","bluetooth"],description:"El altavoz Bluetooth más potente de Bose con 20 horas de batería, cancelación de ruido activa y resistencia IP67 al agua.",discount:0},
+];
+
+const CATEGORIES=[
+  {name:"Todos",icon:"🛍️"},
+  {name:"Tecnología",icon:"💻"},
+  {name:"Audio",icon:"🎧"},
+  {name:"Fotografía",icon:"📷"},
+  {name:"Moda",icon:"👟"},
+  {name:"Gaming",icon:"🎮"},
+  {name:"Televisión",icon:"📺"},
+];
+
+const COUPONS={"NEXUS20":{discount:20,type:"percent"},"BIENVENIDO":{discount:50,type:"fixed"},"VIP10":{discount:10,type:"percent"}};
+
+const REVIEWS_DATA={
+  1:[{user:"Carlos M.",stars:5,text:"Increíble rendimiento. Vale cada centavo.",date:"hace 2 días"},{user:"Laura P.",stars:5,text:"La mejor laptop que he tenido. Rapidísima.",date:"hace 1 semana"}],
+  2:[{user:"Miguel A.",stars:5,text:"Cámara impresionante, chip brutal.",date:"hace 3 días"},{user:"Sofía R.",stars:4,text:"Excelente phone aunque el precio es alto.",date:"hace 5 días"}],
+};
+
+// ==================== CONTEXT ====================
+const AppCtx=createContext(null);
+
+function useApp(){return useContext(AppCtx);}
+
+// ==================== UTILS ====================
+function formatPrice(p){return `$${Number(p).toLocaleString('es-ES',{minimumFractionDigits:0})}`;}
+function generateId(){return Date.now()+Math.random().toString(36).substr(2,5);}
+function Stars({rating}){
+  return <span className="stars">{"★".repeat(Math.floor(rating))}{"☆".repeat(5-Math.floor(rating))}</span>;
+}
+function Notification({msg,type,onClose}){
+  useEffect(()=>{const t=setTimeout(onClose,3000);return()=>clearTimeout(t);},[]);
+  return(
+    <div className={`notification ${type}`}>
+      <span className="notification-icon">{type==="success"?"✅":"❌"}</span>
+      <span className="notification-text">{msg}</span>
+    </div>
+  );
+}
+
+// ==================== SKELETON ====================
+function ProductSkeleton(){
+  return(
+    <div className="product-card">
+      <div className="product-img skeleton" style={{height:220}}/>
+      <div className="product-body">
+        <div className="skeleton" style={{height:12,width:'40%',borderRadius:4,marginBottom:8}}/>
+        <div className="skeleton" style={{height:16,width:'80%',borderRadius:4,marginBottom:12}}/>
+        <div className="skeleton" style={{height:12,width:'60%',borderRadius:4,marginBottom:14}}/>
+        <div className="skeleton" style={{height:24,width:'50%',borderRadius:4}}/>
+      </div>
+    </div>
+  );
+}
+
+// ==================== PRODUCT CARD ====================
+function ProductCard({product,onOpen}){
+  const {cart,addToCart,favorites,toggleFav,notify}=useApp();
+  const inFav=favorites.includes(product.id);
+  const inCart=cart.find(i=>i.id===product.id);
+  const stockClass=product.stock===0?"stock-out":product.stock<5?"stock-low":"stock-ok";
+  const stockText=product.stock===0?"Agotado":product.stock<5?`¡Solo ${product.stock} restantes!`:`${product.stock} en stock`;
+
+  return(
+    <div className="product-card animate-fade">
+      {product.badge&&<div className="product-badges">
+        <span className={`badge badge-${product.badge}`}>{product.badge==="sale"?"OFERTA":product.badge==="new"?"NUEVO":"🔥 HOT"}</span>
+        {product.discount>0&&<span className="badge badge-sale">-{product.discount}%</span>}
+      </div>}
+      <div className="product-img" onClick={()=>onOpen(product)}>
+        <span>{product.emoji}</span>
+        <div className="product-img-overlay">
+          <button className="product-overlay-btn" onClick={(e)=>{e.stopPropagation();onOpen(product);}}>Ver detalles</button>
+        </div>
+      </div>
+      <button className={`product-fav ${inFav?"active":""}`} onClick={()=>{toggleFav(product.id);notify(inFav?"Eliminado de favoritos":"Añadido a favoritos",inFav?"error":"success");}}>
+        {inFav?"❤️":"🤍"}
+      </button>
+      <div className="product-body">
+        <div className="product-cat">{product.category}</div>
+        <div className="product-name" onClick={()=>onOpen(product)}>{product.name}</div>
+        <div className="product-rating">
+          <Stars rating={product.rating}/>
+          <span className="rating-count">({product.reviews})</span>
+        </div>
+        <div className="product-price-row">
+          <div>
+            <span className="product-price">{formatPrice(product.price)}</span>
+            {product.oldPrice&&<span className="product-old-price"> {formatPrice(product.oldPrice)}</span>}
+          </div>
+          <button className="product-add-btn" onClick={()=>{addToCart(product);notify(`${product.name} añadido al carrito`,"success");}}>
+            {inCart?"✓":"+"}
+          </button>
+        </div>
+        <div className={`product-stock ${stockClass}`}>{stockText}</div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== PRODUCT MODAL ====================
+function ProductModal({product,onClose}){
+  const {addToCart,favorites,toggleFav,notify}=useApp();
+  const [qty,setQty]=useState(1);
+  const inFav=favorites.includes(product.id);
+  const reviews=REVIEWS_DATA[product.id]||[];
+  const discountAmt=product.oldPrice?product.oldPrice-product.price:0;
+  const discPct=product.oldPrice?Math.round((discountAmt/product.oldPrice)*100):0;
+
+  return(
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="product-modal" onClick={e=>e.stopPropagation()}>
+        <div className="modal-inner">
+          <div className="modal-img-section">
+            <span style={{fontSize:130}}>{product.emoji}</span>
+            <button className="modal-close" onClick={onClose}>✕</button>
+          </div>
+          <div className="modal-info">
+            <div className="modal-cat">{product.category}</div>
+            <div className="modal-name">{product.name}</div>
+            <div className="modal-rating">
+              <Stars rating={product.rating}/>
+              <span style={{fontSize:13,color:'var(--text2)',fontWeight:600}}>{product.rating}</span>
+              <span style={{fontSize:13,color:'var(--text3)'}}>({product.reviews} reseñas)</span>
+            </div>
+            <p className="modal-desc">{product.description}</p>
+            <div className="modal-price-row">
+              <span className="modal-price">{formatPrice(product.price)}</span>
+              {product.oldPrice&&<span className="modal-old">{formatPrice(product.oldPrice)}</span>}
+              {discPct>0&&<span className="modal-discount-badge">-{discPct}%</span>}
+            </div>
+            <div className="modal-qty-row">
+              <span className="modal-qty-label">Cantidad:</span>
+              <div className="modal-qty-ctrl">
+                <button className="qty-ctrl-btn" onClick={()=>setQty(q=>Math.max(1,q-1))}>−</button>
+                <span style={{fontSize:15,fontWeight:700,minWidth:28,textAlign:'center'}}>{qty}</span>
+                <button className="qty-ctrl-btn" onClick={()=>setQty(q=>Math.min(product.stock,q+1))}>+</button>
+              </div>
+              <span style={{fontSize:12,color:'var(--text3)'}}>({product.stock} disponibles)</span>
+            </div>
+            <button className="modal-add-btn" onClick={()=>{for(let i=0;i<qty;i++)addToCart(product);onClose();notify(`${product.name} x${qty} añadido al carrito`,"success");}}>
+              Añadir al carrito — {formatPrice(product.price*qty)}
+            </button>
+            <button className="modal-fav-btn" onClick={()=>{toggleFav(product.id);notify(inFav?"Eliminado de favoritos":"Añadido a favoritos",inFav?"error":"success");}}>
+              {inFav?"❤️ En favoritos":"🤍 Añadir a favoritos"}
+            </button>
+            <div className="modal-tags">
+              {product.tags?.map(t=><span key={t} className="modal-tag">#{t}</span>)}
+            </div>
+          </div>
+          {reviews.length>0&&<div className="modal-reviews">
+            <h4>Reseñas de clientes ({reviews.length})</h4>
+            {reviews.map((r,i)=>(
+              <div key={i} className="review-item">
+                <div className="review-header">
+                  <span className="reviewer">⭐ {r.user}</span>
+                  <span className="review-date">{r.date}</span>
+                </div>
+                <p className="review-text">{r.text}</p>
+              </div>
+            ))}
+          </div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== CART SIDEBAR ====================
+function CartSidebar({onClose,onCheckout}){
+  const {cart,removeFromCart,updateQty,couponApplied,applyCoupon,cartTotal,cartDiscount}=useApp();
+  const [couponCode,setCouponCode]=useState("");
+  const [couponMsg,setCouponMsg]=useState("");
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shipping=subtotal>500?0:14.99;
+  const discount=couponApplied?cartDiscount(subtotal):0;
+  const total=subtotal+shipping-discount;
+
+  function handleCoupon(){
+    const r=applyCoupon(couponCode.toUpperCase());
+    setCouponMsg(r.msg);
+    setTimeout(()=>setCouponMsg(""),3000);
+  }
+
+  return(
+    <>
+      <div className="cart-overlay" onClick={onClose}/>
+      <div className="cart-sidebar">
+        <div className="cart-header">
+          <div className="cart-title">🛒 Carrito ({cart.length})</div>
+          <button className="cart-close" onClick={onClose}>✕</button>
+        </div>
+        {cart.length===0?(
+          <div className="cart-empty">
+            <div className="cart-empty-icon">🛒</div>
+            <h3>Tu carrito está vacío</h3>
+            <p style={{fontSize:13}}>Agrega productos para comenzar</p>
+          </div>
+        ):(
+          <div className="cart-items">
+            {cart.map(item=>(
+              <div key={item.id} className="cart-item">
+                <div className="cart-item-img">{item.emoji}</div>
+                <div className="cart-item-info">
+                  <div className="cart-item-name">{item.name}</div>
+                  <div className="cart-item-price">{formatPrice(item.price*item.qty)}</div>
+                  <div className="cart-item-controls">
+                    <button className="qty-btn" onClick={()=>updateQty(item.id,item.qty-1)}>−</button>
+                    <span className="qty-num">{item.qty}</span>
+                    <button className="qty-btn" onClick={()=>updateQty(item.id,item.qty+1)}>+</button>
+                    <button className="cart-item-remove" onClick={()=>removeFromCart(item.id)}>🗑️ Eliminar</button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {cart.length>0&&(
+          <div className="cart-footer">
+            <div className="coupon-row">
+              <input className="coupon-input" value={couponCode} onChange={e=>setCouponCode(e.target.value)} placeholder="Código de cupón (NEXUS20)" onKeyDown={e=>e.key==='Enter'&&handleCoupon()}/>
+              <button className="coupon-btn" onClick={handleCoupon}>Aplicar</button>
+            </div>
+            {couponMsg&&<div style={{fontSize:12,marginBottom:10,color:couponMsg.includes('✅')?'var(--accent3)':'var(--red)'}}>{couponMsg}</div>}
+            <div className="cart-summary">
+              <div className="cart-row"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
+              <div className="cart-row"><span>Envío</span><span>{shipping===0?"🎁 Gratis":formatPrice(shipping)}</span></div>
+              {discount>0&&<div className="cart-row discount"><span>Descuento ({couponApplied})</span><span>-{formatPrice(discount)}</span></div>}
+              <div className="cart-row total"><span>Total</span><span>{formatPrice(total)}</span></div>
+            </div>
+            <button className="checkout-btn" onClick={()=>{onClose();onCheckout();}}>Proceder al pago →</button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+// ==================== CHECKOUT ====================
+function CheckoutPage({onBack,onComplete}){
+  const {cart,couponApplied,cartDiscount,clearCart}=useApp();
+  const [payMethod,setPayMethod]=useState("card");
+  const [form,setForm]=useState({name:"",email:"",phone:"",address:"",city:"",zip:"",card:"",exp:"",cvv:""});
+  const [loading,setLoading]=useState(false);
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shipping=subtotal>500?0:14.99;
+  const discount=couponApplied?cartDiscount(subtotal):0;
+  const total=subtotal+shipping-discount;
+
+  function handleInput(k,v){setForm(f=>({...f,[k]:v}));}
+  function handleSubmit(){
+    if(!form.name||!form.email||!form.address){alert("Por favor completa todos los campos requeridos");return;}
+    setLoading(true);
+    setTimeout(()=>{
+      const order={id:"NX-"+generateId().substr(0,8).toUpperCase(),items:[...cart],total,date:new Date().toLocaleDateString('es-ES'),status:"Confirmado"};
+      const saved=JSON.parse(localStorage.getItem('nx_orders')||'[]');
+      saved.push(order);
+      localStorage.setItem('nx_orders',JSON.stringify(saved));
+      clearCart();
+      setLoading(false);
+      onComplete(order);
+    },2000);
+  }
+
+  return(
+    <div className="checkout-page">
+      <div className="container">
+        <button onClick={onBack} style={{background:'none',border:'none',color:'var(--text2)',cursor:'pointer',marginBottom:24,fontSize:14,display:'flex',alignItems:'center',gap:6}}>← Volver al carrito</button>
+        <div style={{marginBottom:28}}>
+          <h1 style={{fontSize:28,fontWeight:800,letterSpacing:-1}}>Finalizar compra</h1>
+          <p style={{color:'var(--text3)',marginTop:4}}>Completa tu pedido de forma segura</p>
+        </div>
+        <div className="checkout-grid">
+          <div style={{display:'flex',flexDirection:'column',gap:16}}>
+            <div className="checkout-form-section">
+              <div className="checkout-section-title"><span className="checkout-section-num">1</span>Datos personales</div>
+              <div className="form-grid">
+                <div className="form-group"><label className="form-label">Nombre completo *</label><input className="form-input" value={form.name} onChange={e=>handleInput('name',e.target.value)} placeholder="Juan García"/></div>
+                <div className="form-group"><label className="form-label">Email *</label><input className="form-input" type="email" value={form.email} onChange={e=>handleInput('email',e.target.value)} placeholder="juan@email.com"/></div>
+                <div className="form-group full"><label className="form-label">Teléfono</label><input className="form-input" value={form.phone} onChange={e=>handleInput('phone',e.target.value)} placeholder="+34 600 000 000"/></div>
+              </div>
+            </div>
+            <div className="checkout-form-section">
+              <div className="checkout-section-title"><span className="checkout-section-num">2</span>Dirección de envío</div>
+              <div className="form-grid">
+                <div className="form-group full"><label className="form-label">Dirección *</label><input className="form-input" value={form.address} onChange={e=>handleInput('address',e.target.value)} placeholder="Calle Principal 123, Piso 2A"/></div>
+                <div className="form-group"><label className="form-label">Ciudad</label><input className="form-input" value={form.city} onChange={e=>handleInput('city',e.target.value)} placeholder="Madrid"/></div>
+                <div className="form-group"><label className="form-label">Código Postal</label><input className="form-input" value={form.zip} onChange={e=>handleInput('zip',e.target.value)} placeholder="28001"/></div>
+              </div>
+            </div>
+            <div className="checkout-form-section">
+              <div className="checkout-section-title"><span className="checkout-section-num">3</span>Método de pago</div>
+              <div className="payment-methods">
+                {[{id:"card",icon:"💳",name:"Tarjeta"},{id:"paypal",icon:"🅿️",name:"PayPal"},{id:"crypto",icon:"₿",name:"Crypto"}].map(m=>(
+                  <div key={m.id} className={`pay-method ${payMethod===m.id?"active":""}`} onClick={()=>setPayMethod(m.id)}>
+                    <div className="pay-method-icon">{m.icon}</div>
+                    <div className="pay-method-name">{m.name}</div>
+                  </div>
+                ))}
+              </div>
+              {payMethod==="card"&&<div className="form-grid">
+                <div className="form-group full"><label className="form-label">Número de tarjeta</label><input className="form-input" value={form.card} onChange={e=>handleInput('card',e.target.value)} placeholder="4242 4242 4242 4242"/></div>
+                <div className="form-group"><label className="form-label">Expiración</label><input className="form-input" value={form.exp} onChange={e=>handleInput('exp',e.target.value)} placeholder="MM/AA"/></div>
+                <div className="form-group"><label className="form-label">CVV</label><input className="form-input" value={form.cvv} onChange={e=>handleInput('cvv',e.target.value)} placeholder="123"/></div>
+              </div>}
+              {payMethod==="paypal"&&<div style={{padding:'16px',background:'var(--bg3)',borderRadius:'var(--radius2)',textAlign:'center',color:'var(--text2)',fontSize:13}}>Serás redirigido a PayPal para completar el pago de forma segura.</div>}
+              {payMethod==="crypto"&&<div style={{padding:'16px',background:'var(--bg3)',borderRadius:'var(--radius2)',textAlign:'center',color:'var(--text2)',fontSize:13}}>Aceptamos BTC, ETH, USDC y más. Recibirás la dirección de wallet tras confirmar.</div>}
+            </div>
+          </div>
+          <div>
+            <div className="checkout-summary">
+              <div style={{fontSize:15,fontWeight:700,marginBottom:16,fontFamily:'Syne'}}>Resumen del pedido</div>
+              {cart.map(item=>(
+                <div key={item.id} className="checkout-item">
+                  <div className="checkout-item-img">{item.emoji}</div>
+                  <div className="checkout-item-name">{item.name} ×{item.qty}</div>
+                  <div className="checkout-item-price">{formatPrice(item.price*item.qty)}</div>
+                </div>
+              ))}
+              <div style={{borderTop:'1px solid var(--border)',marginTop:12,paddingTop:12}}>
+                <div className="cart-row"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
+                <div className="cart-row"><span>Envío</span><span>{shipping===0?"Gratis":formatPrice(shipping)}</span></div>
+                {discount>0&&<div className="cart-row discount"><span>Descuento</span><span>-{formatPrice(discount)}</span></div>}
+                <div className="cart-row total"><span>Total</span><span style={{color:'var(--accent)'}}>{formatPrice(total)}</span></div>
+              </div>
+              <button className="checkout-btn" style={{marginTop:16}} onClick={handleSubmit} disabled={loading}>
+                {loading?<span>⏳ Procesando...</span>:<span>🔒 Pagar {formatPrice(total)}</span>}
+              </button>
+              <div style={{fontSize:11,color:'var(--text3)',textAlign:'center',marginTop:10}}>🔒 Pago 100% seguro y encriptado · SSL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==================== SUCCESS ====================
+function OrderSuccess({order,onContinue}){
+  return(
+    <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
+      <div style={{textAlign:'center',maxWidth:480,animation:'scaleIn 0.5s ease'}}>
+        <div style={{fontSize:80,marginBottom:20}}>✅</div>
+        <h1 style={{fontSize:30,fontWeight:800,letterSpacing:-1,marginBottom:8}}>¡Pedido confirmado!</h1>
+        <p style={{color:'var(--text2)',marginBottom:24}}>Tu pedido <strong style={{color:'var(--accent)'}}>{order.id}</strong> ha sido procesado exitosamente.</p>
+        <div style={{background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:20,marginBottom:24,textAlign:'left'}}>
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:8,fontSize:13}}><span style={{color:'var(--text3)'}}>Número de pedido</span><span style={{fontWeight:700}}>{order.id}</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:8,fontSize:13}}><span style={{color:'var(--text3)'}}>Productos</span><span>{order.items.length} artículos</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',fontSize:13}}><span style={{color:'var(--text3)'}}>Total pagado</span><span style={{fontWeight:700,color:'var(--accent)'}}>{formatPrice(order.total)}</span></div>
+        </div>
+        <p style={{fontSize:13,color:'var(--text3)',marginBottom:24}}>📧 Recibirás un email de confirmación con el seguimiento de tu pedido.</p>
+        <button className="btn-primary" onClick={onContinue}>Continuar comprando</button>
+      </div>
+    </div>
+  );
+}
+
+// ==================== ADMIN PANEL ====================
+const EMOJIS=["💻","📱","🎧","📟","📷","👟","📺","🚁","👠","⌚","🎮","🔊","🎵","📚","🎨","🏋️","🍕","☕","🎁","💎","🌟","🔥","💡","🎯"];
+
+function AdminPanel({onExit}){
+  const {products,addProduct,editProduct,deleteProduct,notify}=useApp();
+  const [view,setView]=useState("dashboard");
+  const [showForm,setShowForm]=useState(false);
+  const [editItem,setEditItem]=useState(null);
+  const [searchQ,setSearchQ]=useState("");
+  const [orders]=useState(()=>JSON.parse(localStorage.getItem('nx_orders')||'[]'));
+  const [form,setForm]=useState({name:"",category:"Tecnología",price:"",oldPrice:"",stock:"",emoji:"💻",badge:"",description:"",tags:"",featured:false});
+
+  const salesData=[{m:"Ene",v:65},{m:"Feb",v:82},{m:"Mar",v:59},{m:"Abr",v:91},{m:"May",v:103},{m:"Jun",v:87},{m:"Jul",v:120}];
+  const maxSale=Math.max(...salesData.map(d=>d.v));
+  const totalRevenue=orders.reduce((s,o)=>s+o.total,0);
+
+  function openForm(item=null){
+    setEditItem(item);
+    setForm(item?{...item,price:String(item.price),oldPrice:String(item.oldPrice||""),stock:String(item.stock),tags:(item.tags||[]).join(",")}:{name:"",category:"Tecnología",price:"",oldPrice:"",stock:"",emoji:"💻",badge:"",description:"",tags:"",featured:false});
+    setShowForm(true);
+  }
+
+  function handleSave(){
+    if(!form.name||!form.price||!form.stock){alert("Nombre, precio y stock son obligatorios");return;}
+    const data={
+      ...form,
+      price:parseFloat(form.price),
+      oldPrice:form.oldPrice?parseFloat(form.oldPrice):null,
+      stock:parseInt(form.stock),
+      tags:form.tags?form.tags.split(",").map(t=>t.trim()):[],
+      rating:editItem?.rating||4.5,
+      reviews:editItem?.reviews||0,
+      discount:form.oldPrice?Math.round(((parseFloat(form.oldPrice)-parseFloat(form.price))/parseFloat(form.oldPrice))*100):0,
+    };
+    if(editItem){editProduct({...data,id:editItem.id});notify("Producto actualizado","success");}
+    else{addProduct({...data,id:generateId()});notify("Producto creado","success");}
+    setShowForm(false);
+  }
+
+  const filteredProducts=products.filter(p=>p.name.toLowerCase().includes(searchQ.toLowerCase())||p.category.toLowerCase().includes(searchQ.toLowerCase()));
+
+  const NAV_ITEMS=[
+    {id:"dashboard",icon:"📊",label:"Dashboard"},
+    {id:"products",icon:"📦",label:"Productos"},
+    {id:"orders",icon:"🧾",label:"Pedidos"},
+    {id:"categories",icon:"🗂️",label:"Categorías"},
+    {id:"coupons",icon:"🎟️",label:"Cupones"},
+    {id:"stats",icon:"📈",label:"Estadísticas"},
+  ];
+
+  return(
+    <div className="admin-layout">
+      <div className="admin-sidebar">
+        <div className="admin-logo">
+          <div className="admin-logo-text">NEXUS<span className="admin-logo-badge">ADMIN</span></div>
+          <div style={{fontSize:11,color:'var(--text3)',marginTop:3}}>Panel de administración</div>
+        </div>
+        <div className="admin-nav">
+          <div className="admin-nav-section">Principal</div>
+          {NAV_ITEMS.map(item=>(
+            <div key={item.id} className={`admin-nav-item ${view===item.id?"active":""}`} onClick={()=>setView(item.id)}>
+              <span className="nav-icon">{item.icon}</span>
+              {item.label}
+            </div>
+          ))}
+          <div className="admin-nav-section" style={{marginTop:8}}>Acciones</div>
+          <div className="admin-nav-item" onClick={onExit}><span className="nav-icon">🏪</span>Ver tienda</div>
+          <div className="admin-nav-item" onClick={()=>openForm()}><span className="nav-icon">➕</span>Nuevo producto</div>
+        </div>
+        <div className="admin-user-info">
+          <div className="nav-avatar">A</div>
+          <div><div style={{fontSize:13,fontWeight:600}}>Admin</div><div style={{fontSize:11,color:'var(--text3)'}}>Propietario</div></div>
+        </div>
+      </div>
+
+      <div className="admin-content">
+        {/* DASHBOARD */}
+        {view==="dashboard"&&<>
+          <div className="admin-header">
+            <div><div className="admin-page-title">Dashboard</div><div className="admin-page-sub">Bienvenido de vuelta, Admin</div></div>
+            <button className="btn-primary" onClick={()=>openForm()}>+ Nuevo producto</button>
+          </div>
+          <div className="stats-grid">
+            <div className="stat-card"><div className="stat-icon">💰</div><div className="stat-label">Ingresos totales</div><div className="stat-value" style={{color:'var(--accent3)'}}>{formatPrice(totalRevenue||12847)}</div><div className="stat-change stat-up">↑ +23% este mes</div></div>
+            <div className="stat-card"><div className="stat-icon">📦</div><div className="stat-label">Pedidos</div><div className="stat-value">{orders.length+47}</div><div className="stat-change stat-up">↑ +12% esta semana</div></div>
+            <div className="stat-card"><div className="stat-icon">🛍️</div><div className="stat-label">Productos activos</div><div className="stat-value">{products.length}</div><div className="stat-change stat-up">↑ {products.length-10} nuevos</div></div>
+            <div className="stat-card"><div className="stat-icon">👥</div><div className="stat-label">Clientes</div><div className="stat-value">1,284</div><div className="stat-change stat-up">↑ +8% mensual</div></div>
+            <div className="stat-card"><div className="stat-icon">⭐</div><div className="stat-label">Rating promedio</div><div className="stat-value">4.8</div><div className="stat-change stat-up">↑ +0.2 puntos</div></div>
+            <div className="stat-card"><div className="stat-icon">🔄</div><div className="stat-label">Tasa conversión</div><div className="stat-value">3.7%</div><div className="stat-change stat-down">↓ -0.3%</div></div>
+          </div>
+          <div className="chart-grid">
+            <div className="chart-card">
+              <div className="chart-title"><span>Ventas mensuales</span><span style={{fontSize:12,color:'var(--accent)'}}>2024</span></div>
+              <div className="sales-chart">
+                {salesData.map((d,i)=>(
+                  <div key={i} className="sales-bar-wrap">
+                    <div className="sales-bar" style={{height:`${(d.v/maxSale)*140}px`}}/>
+                    <div className="sales-label">{d.m}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="chart-card">
+              <div className="chart-title">Por categoría</div>
+              <div className="donut-chart">
+                <svg className="donut-svg" viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--surface2)" strokeWidth="20"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" strokeWidth="20" strokeDasharray="157 157" strokeDashoffset="40"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent3)" strokeWidth="20" strokeDasharray="50 264" strokeDashoffset="-117"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--gold)" strokeWidth="20" strokeDasharray="30 284" strokeDashoffset="-167"/>
+                </svg>
+                <div className="donut-center"><div className="donut-val">73%</div><div className="donut-lbl">Tech</div></div>
+              </div>
+              <div className="chart-legend">
+                {[{c:'var(--accent)',l:'Tecnología',v:'73%'},{c:'var(--accent3)',l:'Moda',v:'16%'},{c:'var(--gold)',l:'Audio',v:'11%'}].map((i,k)=>(
+                  <div key={k} className="legend-item"><div className="legend-dot" style={{background:i.c}}/><span style={{flex:1,color:'var(--text2)'}}>{i.l}</span><span style={{fontWeight:600}}>{i.v}</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="admin-table-card">
+            <div className="table-toolbar"><div style={{fontWeight:700,fontSize:14}}>Últimos pedidos</div></div>
+            <table className="admin-table">
+              <thead><tr><th>ID</th><th>Fecha</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead>
+              <tbody>
+                {[...orders].reverse().slice(0,5).concat([
+                  {id:"NX-DEMO01",date:"15/01/2025",items:[{name:"MacBook Pro"}],total:2499,status:"Confirmado"},
+                  {id:"NX-DEMO02",date:"14/01/2025",items:[{name:"iPhone 15"}],total:1299,status:"Enviado"},
+                ]).slice(0,6).map((o,i)=>(
+                  <tr key={i}>
+                    <td style={{fontFamily:'Syne',fontWeight:700,color:'var(--accent)'}}>{o.id}</td>
+                    <td style={{color:'var(--text3)'}}>{o.date}</td>
+                    <td>{o.items?.length||1} artículo{(o.items?.length||1)>1?"s":""}</td>
+                    <td style={{fontWeight:700}}>{formatPrice(o.total)}</td>
+                    <td><span className="status-badge status-active">{o.status}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>}
+
+        {/* PRODUCTS */}
+        {view==="products"&&<>
+          <div className="admin-header">
+            <div><div className="admin-page-title">Productos</div><div className="admin-page-sub">{products.length} productos en tu catálogo</div></div>
+            <button className="btn-primary" onClick={()=>openForm()}>+ Nuevo producto</button>
+          </div>
+          <div className="admin-table-card">
+            <div className="table-toolbar">
+              <div className="table-search"><span className="table-search-icon">🔍</span><input value={searchQ} onChange={e=>setSearchQ(e.target.value)} placeholder="Buscar productos..."/></div>
+              <span style={{fontSize:12,color:'var(--text3)',marginLeft:'auto'}}>{filteredProducts.length} resultados</span>
+            </div>
+            <table className="admin-table">
+              <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Rating</th><th>Acciones</th></tr></thead>
+              <tbody>
+                {filteredProducts.map(p=>(
+                  <tr key={p.id}>
+                    <td><span className="table-product-img">{p.emoji}</span><span className="table-product-name">{p.name}</span></td>
+                    <td style={{color:'var(--text2)'}}>{p.category}</td>
+                    <td style={{fontWeight:700,color:'var(--accent)'}}>{formatPrice(p.price)}</td>
+                    <td><span style={{color:p.stock===0?"var(--red)":p.stock<5?"var(--gold)":"var(--accent3)",fontWeight:600}}>{p.stock}</span></td>
+                    <td><span className={`status-badge ${p.stock>0?"status-active":"status-inactive"}`}>{p.stock>0?"Activo":"Agotado"}</span></td>
+                    <td>⭐ {p.rating}</td>
+                    <td>
+                      <button className="table-action-btn" onClick={()=>openForm(p)}>✏️ Editar</button>
+                      <button className="table-action-btn danger" onClick={()=>{if(confirm(`¿Eliminar "${p.name}"?`)){deleteProduct(p.id);notify("Producto eliminado","error");}}}>🗑️</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>}
+
+        {/* ORDERS */}
+        {view==="orders"&&<>
+          <div className="admin-header">
+            <div><div className="admin-page-title">Pedidos</div><div className="admin-page-sub">{orders.length} pedidos registrados</div></div>
+          </div>
+          {orders.length===0?<div className="empty-state"><div className="empty-icon">🧾</div><div className="empty-title">No hay pedidos todavía</div><div className="empty-sub">Los pedidos aparecerán aquí cuando los clientes compren</div></div>:(
+            <div className="admin-table-card">
+              <table className="admin-table">
+                <thead><tr><th>ID Pedido</th><th>Fecha</th><th>Artículos</th><th>Total</th><th>Estado</th></tr></thead>
+                <tbody>
+                  {[...orders].reverse().map((o,i)=>(
+                    <tr key={i}>
+                      <td style={{fontFamily:'Syne',fontWeight:700,color:'var(--accent)'}}>{o.id}</td>
+                      <td style={{color:'var(--text3)'}}>{o.date}</td>
+                      <td>{o.items.map(it=>it.emoji).join(" ")}</td>
+                      <td style={{fontWeight:700}}>{formatPrice(o.total)}</td>
+                      <td><span className="status-badge status-active">{o.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>}
+
+        {/* CATEGORIES */}
+        {view==="categories"&&<>
+          <div className="admin-header"><div><div className="admin-page-title">Categorías</div><div className="admin-page-sub">Gestiona las categorías de tu tienda</div></div></div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:14}}>
+            {CATEGORIES.filter(c=>c.name!=="Todos").map(cat=>{
+              const count=products.filter(p=>p.category===cat.name).length;
+              return(
+                <div key={cat.name} className="stat-card" style={{cursor:'default'}}>
+                  <div style={{fontSize:36,marginBottom:10}}>{cat.icon}</div>
+                  <div style={{fontFamily:'Syne',fontSize:16,fontWeight:700,marginBottom:4}}>{cat.name}</div>
+                  <div style={{fontSize:13,color:'var(--text3)'}}>{count} productos</div>
+                  <div className="mini-chart" style={{marginTop:14}}>
+                    {[...Array(7)].map((_,i)=><div key={i} className="mini-bar" style={{height:`${Math.random()*60+20}px`}}/>)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>}
+
+        {/* COUPONS */}
+        {view==="coupons"&&<>
+          <div className="admin-header"><div><div className="admin-page-title">Cupones</div><div className="admin-page-sub">Gestiona los descuentos activos</div></div></div>
+          <div className="admin-table-card">
+            <table className="admin-table">
+              <thead><tr><th>Código</th><th>Descuento</th><th>Tipo</th><th>Estado</th></tr></thead>
+              <tbody>
+                {Object.entries(COUPONS).map(([code,data])=>(
+                  <tr key={code}>
+                    <td style={{fontFamily:'Syne',fontWeight:700,letterSpacing:1,color:'var(--accent)'}}>{code}</td>
+                    <td style={{fontWeight:700}}>{data.type==="percent"?`${data.discount}%`:formatPrice(data.discount)}</td>
+                    <td style={{color:'var(--text2)'}}>{data.type==="percent"?"Porcentaje":"Monto fijo"}</td>
+                    <td><span className="status-badge status-active">Activo</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{marginTop:14,padding:16,background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius)',fontSize:13,color:'var(--text2)'}}>
+            💡 Cupones disponibles para probar: <strong style={{color:'var(--accent)'}}>NEXUS20</strong> (20% dto), <strong style={{color:'var(--accent)'}}>BIENVENIDO</strong> (-$50), <strong style={{color:'var(--accent)'}}>VIP10</strong> (10% dto)
+          </div>
+        </>}
+
+        {/* STATS */}
+        {view==="stats"&&<>
+          <div className="admin-header"><div><div className="admin-page-title">Estadísticas</div><div className="admin-page-sub">Análisis detallado del rendimiento</div></div></div>
+          <div className="stats-grid">
+            {[{l:"Visitas hoy",v:"1,842",c:"↑ +34%",up:true},{l:"Tasa de rebote",v:"28%",c:"↓ -5%",up:true},{l:"Tiempo en sitio",v:"4:32 min",c:"↑ +12%",up:true},{l:"Carrito abandonado",v:"62%",c:"↓ -8%",up:true}].map((s,i)=>(
+              <div key={i} className="stat-card">
+                <div className="stat-label">{s.l}</div>
+                <div className="stat-value">{s.v}</div>
+                <div className={`stat-change ${s.up?"stat-up":"stat-down"}`}>{s.c}</div>
+              </div>
+            ))}
+          </div>
+          <div className="chart-card">
+            <div className="chart-title">Ventas últimos 7 meses</div>
+            <div className="sales-chart" style={{height:200}}>
+              {salesData.map((d,i)=>(
+                <div key={i} className="sales-bar-wrap">
+                  <div className="sales-bar" style={{height:`${(d.v/maxSale)*190}px`}}/>
+                  <div className="sales-label">{d.m} — {d.v} pedidos</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>}
+      </div>
+
+      {/* PRODUCT FORM MODAL */}
+      {showForm&&(
+        <div className="admin-modal-overlay" onClick={()=>setShowForm(false)}>
+          <div className="admin-modal" onClick={e=>e.stopPropagation()}>
+            <div className="admin-modal-header">
+              <div className="admin-modal-title">{editItem?"Editar producto":"Nuevo producto"}</div>
+              <button className="cart-close" onClick={()=>setShowForm(false)}>✕</button>
+            </div>
+            <div className="admin-modal-body">
+              <div className="admin-form-grid">
+                <div className="admin-form-group full">
+                  <label className="admin-form-label">Nombre del producto *</label>
+                  <input className="admin-form-input" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))} placeholder="Ej: MacBook Pro M3"/>
+                </div>
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Precio (USD) *</label>
+                  <input className="admin-form-input" type="number" value={form.price} onChange={e=>setForm(f=>({...f,price:e.target.value}))} placeholder="999"/>
+                </div>
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Precio anterior</label>
+                  <input className="admin-form-input" type="number" value={form.oldPrice} onChange={e=>setForm(f=>({...f,oldPrice:e.target.value}))} placeholder="1199"/>
+                </div>
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Stock *</label>
+                  <input className="admin-form-input" type="number" value={form.stock} onChange={e=>setForm(f=>({...f,stock:e.target.value}))} placeholder="10"/>
+                </div>
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Categoría</label>
+                  <select className="admin-form-input admin-form-select" value={form.category} onChange={e=>setForm(f=>({...f,category:e.target.value}))}>
+                    {CATEGORIES.filter(c=>c.name!=="Todos").map(c=><option key={c.name} value={c.name}>{c.name}</option>)}
+                  </select>
+                </div>
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Badge</label>
+                  <select className="admin-form-input admin-form-select" value={form.badge} onChange={e=>setForm(f=>({...f,badge:e.target.value}))}>
+                    <option value="">Sin badge</option>
+                    <option value="new">NUEVO</option>
+                    <option value="sale">OFERTA</option>
+                    <option value="hot">HOT 🔥</option>
+                  </select>
+                </div>
+                <div className="admin-form-group full">
+                  <label className="admin-form-label">Descripción</label>
+                  <textarea className="admin-form-input admin-form-textarea" value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} placeholder="Describe el producto..."/>
+                </div>
+                <div className="admin-form-group full">
+                  <label className="admin-form-label">Tags (separados por coma)</label>
+                  <input className="admin-form-input" value={form.tags} onChange={e=>setForm(f=>({...f,tags:e.target.value}))} placeholder="laptop, apple, profesional"/>
+                </div>
+                <div className="admin-form-group full">
+                  <label className="admin-form-label">Emoji / Icono del producto</label>
+                  <div className="emoji-picker">
+                    {EMOJIS.map(e=>(
+                      <div key={e} className={`emoji-option ${form.emoji===e?"selected":""}`} onClick={()=>setForm(f=>({...f,emoji:e}))}>{e}</div>
+                    ))}
+                  </div>
+                </div>
+                <div className="admin-form-group full">
+                  <label style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',fontSize:13}}>
+                    <input type="checkbox" checked={form.featured} onChange={e=>setForm(f=>({...f,featured:e.target.checked}))} style={{width:16,height:16,accentColor:'var(--accent)'}}/>
+                    <span style={{fontWeight:600}}>⭐ Marcar como producto destacado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div className="admin-modal-footer">
+              <button className="btn-cancel" onClick={()=>setShowForm(false)}>Cancelar</button>
+              <button className="btn-save" onClick={handleSave}>{editItem?"Guardar cambios":"Crear producto"}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ==================== MAIN STORE ====================
+function Store(){
+  const {products,cart,favorites,page,setPage,cartOpen,setCartOpen,notify}=useApp();
+  const [category,setCategory]=useState("Todos");
+  const [sortBy,setSortBy]=useState("featured");
+  const [search,setSearch]=useState("");
+  const [viewMode,setViewMode]=useState("grid");
+  const [modalProduct,setModalProduct]=useState(null);
+  const [checkoutOrder,setCheckoutOrder]=useState(null);
+  const [loading,setLoading]=useState(true);
+  const [countdown,setCountdown]=useState({h:5,m:47,s:23});
+
+  useEffect(()=>{setTimeout(()=>setLoading(false),1200);},[]);
+  useEffect(()=>{
+    const t=setInterval(()=>{
+      setCountdown(c=>{
+        let{h,m,s}=c;
+        s--;if(s<0){s=59;m--;}if(m<0){m=59;h--;}if(h<0){h=23;m=59;s=59;}
+        return{h,m,s};
+      });
+    },1000);
+    return()=>clearInterval(t);
+  },[]);
+
+  const filtered=products.filter(p=>{
+    const matchCat=category==="Todos"||p.category===category;
+    const matchSearch=!search||p.name.toLowerCase().includes(search.toLowerCase())||p.category.toLowerCase().includes(search.toLowerCase());
+    return matchCat&&matchSearch;
+  }).sort((a,b)=>{
+    if(sortBy==="price-asc")return a.price-b.price;
+    if(sortBy==="price-desc")return b.price-a.price;
+    if(sortBy==="rating")return b.rating-a.rating;
+    if(sortBy==="name")return a.name.localeCompare(b.name);
+    return (b.featured?1:0)-(a.featured?1:0);
+  });
+
+  const featured=products.filter(p=>p.featured).slice(0,1)[0]||products[0];
+  const cartCount=cart.reduce((s,i)=>s+i.qty,0);
+
+  if(page==="checkout") return <CheckoutPage onBack={()=>setPage("store")} onComplete={order=>{setCheckoutOrder(order);setPage("success");}}/>;
+  if(page==="success"&&checkoutOrder) return <OrderSuccess order={checkoutOrder} onContinue={()=>setPage("store")}/>;
+
+  return(
+    <div className="app">
+      {/* NAV */}
+      <nav className="nav">
+        <div className="nav-inner">
+          <div className="nav-logo" onClick={()=>setPage("store")}>NEXUS<span>STORE</span></div>
+          <div className="nav-search">
+            <span className="nav-search-icon">🔍</span>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar productos, marcas, categorías..."/>
+          </div>
+          <div className="nav-actions">
+            <button className="nav-btn" onClick={()=>setPage("favorites")}>❤️<span style={{display:'none'}}>Favoritos</span>{favorites.length>0&&<span className="nav-badge">{favorites.length}</span>}</button>
+            <button className="nav-btn" onClick={()=>setPage("orders")}>📋</button>
+            <button className="nav-btn" onClick={()=>setCartOpen(true)} style={{position:'relative'}}>
+              🛒{cartCount>0&&<span className="nav-badge">{cartCount}</span>}
+            </button>
+            <div className="nav-user" onClick={()=>setPage("admin")}>
+              <div className="nav-avatar">A</div>
+              <span style={{fontSize:13,fontWeight:600}}>Admin</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {cartOpen&&<CartSidebar onClose={()=>setCartOpen(false)} onCheckout={()=>setPage("checkout")}/>}
+      {modalProduct&&<ProductModal product={modalProduct} onClose={()=>setModalProduct(null)}/>}
+
+      {/* FAVORITES PAGE */}
+      {page==="favorites"&&(
+        <div className="page-content">
+          <div className="container">
+            <div className="page-hero">
+              <div className="page-hero-title">❤️ Mis favoritos</div>
+              <div className="page-hero-sub">{favorites.length} productos guardados</div>
+            </div>
+            {favorites.length===0?(
+              <div className="empty-state"><div className="empty-icon">❤️</div><div className="empty-title">No tienes favoritos aún</div><div className="empty-sub">Guarda productos para verlos después</div><button className="btn-primary" onClick={()=>setPage("store")}>Explorar tienda</button></div>
+            ):(
+              <div className="products-grid">
+                {products.filter(p=>favorites.includes(p.id)).map(p=><ProductCard key={p.id} product={p} onOpen={setModalProduct}/>)}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ORDERS PAGE */}
+      {page==="orders"&&(
+        <div className="page-content">
+          <div className="container">
+            <div className="page-hero"><div className="page-hero-title">📋 Mis pedidos</div></div>
+            {(() => {
+              const orders=JSON.parse(localStorage.getItem('nx_orders')||'[]');
+              return orders.length===0?(
+                <div className="empty-state"><div className="empty-icon">📦</div><div className="empty-title">No tienes pedidos todavía</div><div className="empty-sub">¡Empieza a comprar!</div><button className="btn-primary" onClick={()=>setPage("store")}>Ver catálogo</button></div>
+              ):(
+                <div className="orders-list">
+                  {[...orders].reverse().map((o,i)=>(
+                    <div key={i} className="order-card">
+                      <div className="order-header">
+                        <div><div className="order-id">Pedido {o.id}</div><div className="order-date">{o.date}</div></div>
+                        <span className="status-badge status-active">{o.status}</span>
+                      </div>
+                      <div className="order-items">{o.items.map((it,j)=><div key={j} className="order-item-thumb">{it.emoji}</div>)}</div>
+                      <div className="order-footer"><span style={{fontSize:13,color:'var(--text2)'}}>{o.items.length} artículo{o.items.length>1?"s":""}</span><span className="order-total">{formatPrice(o.total)}</span></div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* MAIN STORE */}
+      {page==="store"&&<>
+        {/* HERO */}
+        <section className="hero">
+          <div className="container" style={{width:'100%'}}>
+            <div className="hero-content">
+              <div className="animate-fade">
+                <div className="hero-badge">Temporada 2025 · Nuevas colecciones</div>
+                <h1 className="hero-title">El futuro del<br/><span>e-commerce</span><br/>está aquí</h1>
+                <p className="hero-sub">Descubre miles de productos premium de las mejores marcas del mundo. Tecnología, moda, audio y más — todo en un solo lugar.</p>
+                <div className="hero-actions">
+                  <button className="btn-primary" onClick={()=>document.getElementById('catalog')?.scrollIntoView({behavior:'smooth'})}>Explorar catálogo →</button>
+                  <button className="btn-secondary" onClick={()=>setPage("favorites")}>Ver favoritos ❤️</button>
+                </div>
+                <div className="hero-stats">
+                  <div><div className="hero-stat-val">10K+</div><div className="hero-stat-lbl">Productos</div></div>
+                  <div><div className="hero-stat-val">50K+</div><div className="hero-stat-lbl">Clientes</div></div>
+                  <div><div className="hero-stat-val">4.9⭐</div><div className="hero-stat-lbl">Valoración</div></div>
+                </div>
+              </div>
+              <div className="hero-visual">
+                {featured&&<div style={{position:'relative'}}>
+                  <div className="hero-card">
+                    <div className="hero-card-img"><span style={{fontSize:90}}>{featured.emoji}</span></div>
+                    <div className="hero-card-tag">⭐ Más vendido</div>
+                    <div className="hero-card-name">{featured.name}</div>
+                    <div><span className="hero-card-price">{formatPrice(featured.price)}</span>{featured.oldPrice&&<span className="hero-card-old">{formatPrice(featured.oldPrice)}</span>}</div>
+                  </div>
+                  <div className="hero-float-1">🔥 +240 vendidos hoy</div>
+                  <div className="hero-float-2">✅ Envío gratis +$500</div>
+                </div>}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <main>
+          <div className="container">
+            {/* PROMO BANNER */}
+            <div style={{paddingTop:64}}>
+              <div className="promo-banner">
+                <div>
+                  <div className="promo-title">🔥 Flash Sale — Hasta 30% OFF</div>
+                  <div className="promo-sub">Ofertas limitadas en tecnología, moda y audio. ¡No te las pierdas!</div>
+                  <button className="btn-primary" style={{marginTop:16}} onClick={()=>setSortBy("rating")}>Ver ofertas →</button>
+                </div>
+                <div className="promo-countdown">
+                  {[{n:String(countdown.h).padStart(2,'0'),l:"Horas"},{n:String(countdown.m).padStart(2,'0'),l:"Min"},{n:String(countdown.s).padStart(2,'0'),l:"Seg"}].map((c,i)=>(
+                    <div key={i} className="countdown-item"><div className="countdown-num">{c.n}</div><div className="countdown-lbl">{c.l}</div></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* CATEGORIES */}
+            <section className="section" id="catalog">
+              <div className="section-header">
+                <div><div className="section-title">Categorías</div><div className="section-sub">Explora por departamento</div></div>
+              </div>
+              <div className="cats-grid">
+                {CATEGORIES.map(cat=>(
+                  <div key={cat.name} className={`cat-card ${category===cat.name?"active":""}`} onClick={()=>setCategory(cat.name)}>
+                    <div className="cat-icon">{cat.icon}</div>
+                    <div className="cat-name">{cat.name}</div>
+                    <div className="cat-count">{cat.name==="Todos"?products.length:products.filter(p=>p.category===cat.name).length} productos</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* PRODUCTS */}
+            <section className="section" style={{paddingTop:0}}>
+              <div className="section-header">
+                <div><div className="section-title">{category==="Todos"?"Todos los productos":category}</div><div className="section-sub">{filtered.length} productos encontrados</div></div>
+              </div>
+              <div className="products-toolbar">
+                <select className="filter-select" value={sortBy} onChange={e=>setSortBy(e.target.value)}>
+                  <option value="featured">Destacados primero</option>
+                  <option value="price-asc">Precio: menor a mayor</option>
+                  <option value="price-desc">Precio: mayor a menor</option>
+                  <option value="rating">Mejor valorados</option>
+                  <option value="name">Nombre A-Z</option>
+                </select>
+                <span className="products-count">{filtered.length} resultados</span>
+                <div className="view-toggle" style={{marginLeft:'auto'}}>
+                  <button className={`view-btn ${viewMode==="grid"?"active":""}`} onClick={()=>setViewMode("grid")}>▦</button>
+                  <button className={`view-btn ${viewMode==="list"?"active":""}`} onClick={()=>setViewMode("list")}>☰</button>
+                </div>
+              </div>
+              <div className={`products-grid ${viewMode==="list"?"list":""}`}>
+                {loading?[...Array(8)].map((_,i)=><ProductSkeleton key={i}/>):filtered.map(p=><ProductCard key={p.id} product={p} onOpen={setModalProduct}/>)}
+              </div>
+              {!loading&&filtered.length===0&&(
+                <div className="empty-state"><div className="empty-icon">🔍</div><div className="empty-title">Sin resultados</div><div className="empty-sub">Intenta con otra búsqueda o categoría</div><button className="btn-secondary" onClick={()=>{setCategory("Todos");setSearch("");}}>Ver todos</button></div>
+              )}
+            </section>
+          </div>
+        </main>
+
+        {/* FOOTER */}
+        <footer className="footer">
+          <div className="container">
+            <div className="footer-grid">
+              <div>
+                <div className="footer-brand">NEXUS<span style={{color:'var(--accent)'}}>STORE</span></div>
+                <p className="footer-desc">La plataforma de e-commerce más avanzada. Tecnología, moda y más — todo con la mejor experiencia de compra.</p>
+                <div style={{display:'flex',gap:10,marginTop:16}}>
+                  {["🐦","📘","📸","▶️"].map((icon,i)=>(
+                    <div key={i} style={{width:36,height:36,background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--radius2)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',fontSize:16,transition:'all 0.2s'}}>{icon}</div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="footer-col-title">Tienda</div>
+                {["Productos","Categorías","Ofertas","Novedades"].map(l=><div key={l} className="footer-link">{l}</div>)}
+              </div>
+              <div>
+                <div className="footer-col-title">Ayuda</div>
+                {["Centro de ayuda","Envíos","Devoluciones","Contacto"].map(l=><div key={l} className="footer-link">{l}</div>)}
+              </div>
+              <div>
+                <div className="footer-col-title">Legal</div>
+                {["Privacidad","Términos","Cookies","GDPR"].map(l=><div key={l} className="footer-link">{l}</div>)}
+              </div>
+            </div>
+            <div className="footer-bottom">
+              <span>© 2025 NexusStore. Todos los derechos reservados.</span>
+              <div className="footer-badges">
+                <span className="footer-badge">🔒 SSL</span>
+                <span className="footer-badge">💳 PCI</span>
+                <span className="footer-badge">✅ Verified</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </>}
+    </div>
+  );
+}
+
+// ==================== APP PROVIDER ====================
+function App(){
+  const [products,setProducts]=useState(()=>{
+    const saved=localStorage.getItem('nx_products');
+    return saved?JSON.parse(saved):INITIAL_PRODUCTS;
+  });
+  const [cart,setCart]=useState(()=>JSON.parse(localStorage.getItem('nx_cart')||'[]'));
+  const [favorites,setFavorites]=useState(()=>JSON.parse(localStorage.getItem('nx_favs')||'[]'));
+  const [couponApplied,setCouponApplied]=useState(null);
+  const [page,setPage]=useState("store");
+  const [cartOpen,setCartOpen]=useState(false);
+  const [notification,setNotification]=useState(null);
+
+  useEffect(()=>{localStorage.setItem('nx_products',JSON.stringify(products));},[products]);
+  useEffect(()=>{localStorage.setItem('nx_cart',JSON.stringify(cart));},[cart]);
+  useEffect(()=>{localStorage.setItem('nx_favs',JSON.stringify(favorites));},[favorites]);
+
+  function notify(msg,type="success"){
+    setNotification({msg,type,id:Date.now()});
+  }
+
+  function addProduct(p){setProducts(prev=>[...prev,p]);}
+  function editProduct(p){setProducts(prev=>prev.map(x=>x.id===p.id?p:x));}
+  function deleteProduct(id){setProducts(prev=>prev.filter(x=>x.id!==id));}
+
+  function addToCart(product){
+    setCart(prev=>{
+      const existing=prev.find(i=>i.id===product.id);
+      if(existing)return prev.map(i=>i.id===product.id?{...i,qty:i.qty+1}:i);
+      return[...prev,{...product,qty:1}];
+    });
+  }
+  function removeFromCart(id){setCart(prev=>prev.filter(i=>i.id!==id));}
+  function updateQty(id,qty){
+    if(qty<1){removeFromCart(id);return;}
+    setCart(prev=>prev.map(i=>i.id===id?{...i,qty}:i));
+  }
+  function clearCart(){setCart([]);setCouponApplied(null);}
+  function toggleFav(id){setFavorites(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);}
+  function applyCoupon(code){
+    if(COUPONS[code]){setCouponApplied(code);return{msg:`✅ Cupón "${code}" aplicado correctamente`};}
+    return{msg:`❌ Cupón "${code}" no válido`};
+  }
+  function cartDiscount(subtotal){
+    if(!couponApplied||!COUPONS[couponApplied])return 0;
+    const c=COUPONS[couponApplied];
+    return c.type==="percent"?subtotal*(c.discount/100):c.discount;
+  }
+  function cartTotal(){
+    const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const ship=sub>500?0:14.99;
+    return sub+ship-cartDiscount(sub);
+  }
+
+  const ctx={products,addProduct,editProduct,deleteProduct,cart,addToCart,removeFromCart,updateQty,clearCart,favorites,toggleFav,couponApplied,applyCoupon,cartDiscount,cartTotal,page,setPage,cartOpen,setCartOpen,notify};
+
+  return(
+    <AppCtx.Provider value={ctx}>
+      {page==="admin"?<AdminPanel onExit={()=>setPage("store")}/>:<Store/>}
+      {notification&&<Notification key={notification.id} msg={notification.msg} type={notification.type} onClose={()=>setNotification(null)}/>}
+    </AppCtx.Provider>
+  );
+}
+
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+</body>
+</html>
